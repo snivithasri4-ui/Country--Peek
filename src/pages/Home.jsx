@@ -9,7 +9,8 @@ function Home() {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    if (!query) {
+    // Prevent API call for empty spaces
+    if (!query.trim()) {
       setCountries([])
       setError(null)
       return
@@ -20,6 +21,7 @@ function Home() {
 
       fetch(`https://restcountries.com/v3.1/name/${query}`)
         .then((res) => {
+          // Handle API errors
           if (!res.ok) {
             throw new Error('No countries found.')
           }
@@ -30,15 +32,20 @@ function Home() {
           setCountries(data)
           setError(null)
         })
-        .catch(() => {
+        .catch((err) => {
+          console.error(err)
+
           setCountries([])
-          setError('No countries found.')
+          setError(
+            'Something went wrong. Please try again.'
+          )
         })
         .finally(() => {
           setLoading(false)
         })
     }, 400)
 
+    // Cleanup previous timer
     return () => clearTimeout(timer)
   }, [query])
 
@@ -61,21 +68,23 @@ function Home() {
         </p>
       )}
 
-      {!loading && !error && countries.length > 0 && (
-        <div className="cards-grid">
-          {countries.map((country) => (
-            <CountryCard
-              key={country.cca3}
-              country={country}
-            />
-          ))}
-        </div>
-      )}
+      {!loading &&
+        !error &&
+        countries.length > 0 && (
+          <div className="cards-grid">
+            {countries.map((country) => (
+              <CountryCard
+                key={country.cca3}
+                country={country}
+              />
+            ))}
+          </div>
+        )}
 
       {!loading &&
         !error &&
         countries.length === 0 &&
-        query === '' && (
+        query.trim() === '' && (
           <p className="home__status">
             Start searching to explore countries.
           </p>

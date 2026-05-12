@@ -13,21 +13,23 @@ function CountryCard({ country }) {
   return (
     <Link to={`/country/${cca3}`} className="card">
       <img
-        src={flags.svg}
-        alt={name.common}
+        src={flags?.svg}
+        alt={name?.common}
         className="card__flag"
       />
 
       <div className="card__body">
-        <h3 className="card__name">{name.common}</h3>
+        <h3 className="card__name">
+          {name?.common ?? 'Unknown Country'}
+        </h3>
 
         <p>
           <span>Population:</span>{' '}
-          {population.toLocaleString()}
+          {population?.toLocaleString() ?? 'N/A'}
         </p>
 
         <p>
-          <span>Region:</span> {region}
+          <span>Region:</span> {region ?? 'N/A'}
         </p>
 
         <p>
